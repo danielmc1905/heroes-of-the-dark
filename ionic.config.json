@@ -1,0 +1,7 @@
+{
+  "name": "heroes-of-the-dark",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
