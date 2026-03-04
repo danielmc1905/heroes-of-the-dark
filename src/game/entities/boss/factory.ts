@@ -1,0 +1,1 @@
+export { createMalachar } from './malachar';

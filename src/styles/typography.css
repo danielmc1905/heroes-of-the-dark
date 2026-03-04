@@ -1,0 +1,356 @@
+/* ============================================================
+   Heroes of the Dark - Typography
+   Dark fantasy font styles, sizes, and text effects
+   ============================================================ */
+
+/* ============================================================
+   Font Stacks
+   ============================================================ */
+
+:root {
+  --font-heading: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', 'Liberation Mono', monospace;
+}
+
+/* ============================================================
+   Base Body Defaults
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary, #e0e0e8);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   Title Text - Main headings with glow
+   ============================================================ */
+
+.title-text {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary, #e0e0e8);
+  text-shadow:
+    0 0 10px rgba(144, 64, 208, 0.5),
+    0 0 30px rgba(96, 32, 160, 0.3),
+    0 4px 6px rgba(0, 0, 0, 0.7);
+}
+
+.title-text--lg {
+  font-size: 64px;
+  letter-spacing: 4px;
+}
+
+.title-text--sm {
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   Hero Name
+   ============================================================ */
+
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+
+.hero-name--warrior {
+  color: var(--crimson, #d03030);
+}
+
+.hero-name--mage {
+  color: var(--violet, #9040d0);
+}
+
+.hero-name--healer {
+  color: var(--green, #30d060);
+}
+
+.hero-name--rogue {
+  color: var(--amber, #f0a030);
+}
+
+.hero-name--tank {
+  color: var(--cyan, #30d0d0);
+}
+
+/* ============================================================
+   Boss Name
+   ============================================================ */
+
+.boss-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--boss-purple, #6020a0);
+  text-shadow:
+    0 0 8px rgba(96, 32, 160, 0.6),
+    0 0 20px rgba(96, 32, 160, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.boss-name--enraged {
+  color: var(--boss-red, #a01020);
+  text-shadow:
+    0 0 8px rgba(160, 16, 32, 0.6),
+    0 0 20px rgba(160, 16, 32, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================================
+   Damage / Heal Numbers
+   ============================================================ */
+
+.damage-text {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.damage-text--crit {
+  font-size: 26px;
+  color: #ffd700;
+  text-shadow:
+    0 0 6px rgba(255, 215, 0, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.damage-text--heal {
+  color: var(--green, #30d060);
+  text-shadow:
+    0 0 6px rgba(48, 208, 96, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.damage-text--boss {
+  font-size: 22px;
+  color: var(--crimson, #d03030);
+  text-shadow:
+    0 0 6px rgba(208, 48, 48, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+   Ability Name
+   ============================================================ */
+
+.ability-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-secondary, #a0a0b0);
+  letter-spacing: 0.3px;
+}
+
+.ability-name--active {
+  color: var(--amber, #f0a030);
+  font-weight: 600;
+}
+
+.ability-name--ultimate {
+  color: var(--violet, #9040d0);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   Log Entry
+   ============================================================ */
+
+.log-entry {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary, #a0a0b0);
+}
+
+.log-entry__timestamp {
+  color: var(--text-muted, #606070);
+  font-size: 10px;
+  margin-right: 6px;
+}
+
+.log-entry__actor {
+  font-weight: 700;
+  color: var(--text-primary, #e0e0e8);
+}
+
+.log-entry__value {
+  font-weight: 800;
+  color: #fff;
+}
+
+.log-entry--critical {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+/* ============================================================
+   Phase Announcement
+   ============================================================ */
+
+.phase-announcement {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: var(--boss-purple, #6020a0);
+  text-shadow:
+    0 0 15px rgba(96, 32, 160, 0.8),
+    0 0 40px rgba(96, 32, 160, 0.4),
+    0 0 80px rgba(96, 32, 160, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.9);
+  animation: phaseTextGlow 1.5s ease-in-out;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.phase-announcement--enraged {
+  color: var(--boss-red, #a01020);
+  text-shadow:
+    0 0 15px rgba(160, 16, 32, 0.8),
+    0 0 40px rgba(160, 16, 32, 0.4),
+    0 0 80px rgba(160, 16, 32, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes phaseTextGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    filter: blur(8px);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+    filter: blur(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.1);
+    filter: blur(4px);
+  }
+}
+
+/* ============================================================
+   Stat / Label Text
+   ============================================================ */
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted, #606070);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary, #e0e0e8);
+}
+
+/* ============================================================
+   Tooltip Text
+   ============================================================ */
+
+.tooltip-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary, #a0a0b0);
+}
+
+.tooltip-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary, #e0e0e8);
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .title-text {
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+
+  .title-text--lg {
+    font-size: 40px;
+    letter-spacing: 2px;
+  }
+
+  .boss-name {
+    font-size: 18px;
+  }
+
+  .phase-announcement {
+    font-size: 36px;
+    letter-spacing: 3px;
+  }
+
+  .damage-text {
+    font-size: 16px;
+  }
+
+  .damage-text--crit {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-text {
+    font-size: 24px;
+  }
+
+  .title-text--lg {
+    font-size: 30px;
+  }
+
+  .phase-announcement {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+}

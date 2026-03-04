@@ -1,2 +1,16 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+:root {
+  --ion-background-color: #0a0a0f;
+  --ion-text-color: #e0e0e8;
+  --ion-toolbar-background: transparent;
+  --ion-toolbar-color: #e0e0e8;
+  --ion-item-background: transparent;
+}
+
+ion-content {
+  --background: transparent;
+}
+
+/* Remove Ionic default padding/margins that interfere with game layout */
+ion-router-outlet {
+  background: transparent;
+}

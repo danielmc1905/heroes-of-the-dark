@@ -1,0 +1,2096 @@
+/* ============================================================
+   Heroes of the Dark - Dark Theme
+   A dark fantasy gradient-based theme with glass-effect panels
+   ============================================================ */
+
+:root {
+  /* ---- Background ---- */
+  --bg-deep: #0a0a0f;
+  --bg-dark: #1a1a2e;
+  --bg-mid: #16213e;
+
+  /* ---- Panel / Surface ---- */
+  --panel-bg: rgba(15, 15, 30, 0.9);
+  --panel-bg-light: rgba(25, 25, 50, 0.85);
+  --panel-border: rgba(80, 80, 120, 0.25);
+  --panel-border-highlight: rgba(120, 120, 180, 0.35);
+
+  /* ---- Text ---- */
+  --text-primary: #e0e0e8;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606070;
+
+  /* ---- Accent Colors ---- */
+  --amber: #f0a030;
+  --amber-glow: rgba(240, 160, 48, 0.4);
+  --crimson: #d03030;
+  --crimson-glow: rgba(208, 48, 48, 0.4);
+  --violet: #9040d0;
+  --violet-glow: rgba(144, 64, 208, 0.35);
+  --cyan: #30d0d0;
+  --cyan-glow: rgba(48, 208, 208, 0.35);
+  --green: #30d060;
+  --green-glow: rgba(48, 208, 96, 0.35);
+
+  /* ---- Boss Colors ---- */
+  --boss-purple: #6020a0;
+  --boss-purple-glow: rgba(96, 32, 160, 0.5);
+  --boss-red: #a01020;
+  --boss-red-glow: rgba(160, 16, 32, 0.5);
+
+  /* ---- Health Bars ---- */
+  --health-high: #30d060;
+  --health-mid: #f0a030;
+  --health-low: #d03030;
+  --health-bg: rgba(10, 10, 20, 0.8);
+
+  /* ---- Spacing ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ---- Borders / Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow-amber: 0 0 20px var(--amber-glow);
+  --shadow-glow-crimson: 0 0 20px var(--crimson-glow);
+  --shadow-glow-violet: 0 0 20px var(--violet-glow);
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ============================================================
+   Game Container - Full viewport dark canvas
+   ============================================================ */
+
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    170deg,
+    var(--bg-deep) 0%,
+    var(--bg-dark) 40%,
+    var(--bg-mid) 100%
+  );
+  color: var(--text-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.game-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(96, 32, 160, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(160, 16, 32, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* (Old battle-scene layout removed — see Battle Layout section below) */
+
+/* ============================================================
+   Panel - Glass-effect card container
+   ============================================================ */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(140, 140, 200, 0.2) 50%,
+    transparent 100%
+  );
+}
+
+.panel--highlight {
+  border-color: var(--panel-border-highlight);
+  box-shadow: var(--shadow-md), inset 0 0 30px rgba(80, 80, 160, 0.05);
+}
+
+.panel--boss {
+  border-color: rgba(96, 32, 160, 0.3);
+  box-shadow: var(--shadow-md), 0 0 30px var(--boss-purple-glow);
+}
+
+.panel--hero {
+  border-color: rgba(48, 208, 208, 0.2);
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ============================================================
+   Health Bar
+   ============================================================ */
+
+.health-bar {
+  width: 100%;
+  height: 14px;
+  background: var(--health-bg);
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(60, 60, 80, 0.4);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.health-bar--boss {
+  height: 20px;
+  border-radius: 10px;
+  border-color: rgba(96, 32, 160, 0.3);
+}
+
+.health-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--health-high) 0%,
+    color-mix(in srgb, var(--health-high) 70%, #000) 100%
+  );
+  box-shadow:
+    0 0 8px var(--green-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: width var(--transition-slow), background-color var(--transition-slow);
+  position: relative;
+}
+
+.health-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+.health-bar-fill--mid {
+  background: linear-gradient(
+    180deg,
+    var(--health-mid) 0%,
+    color-mix(in srgb, var(--health-mid) 70%, #000) 100%
+  );
+  box-shadow:
+    0 0 8px var(--amber-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.health-bar-fill--low {
+  background: linear-gradient(
+    180deg,
+    var(--health-low) 0%,
+    color-mix(in srgb, var(--health-low) 70%, #000) 100%
+  );
+  box-shadow:
+    0 0 8px var(--crimson-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.health-bar__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Combat Log
+   ============================================================ */
+
+.combat-log {
+  background: rgba(8, 8, 18, 0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  max-height: 200px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 80, 120, 0.4) transparent;
+}
+
+.combat-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.combat-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.combat-log::-webkit-scrollbar-thumb {
+  background: rgba(80, 80, 120, 0.4);
+  border-radius: 3px;
+}
+
+.combat-log::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 100, 150, 0.6);
+}
+
+.combat-log__entry {
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid rgba(40, 40, 60, 0.3);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.combat-log__entry:last-child {
+  border-bottom: none;
+}
+
+.combat-log__entry--damage {
+  color: var(--crimson);
+}
+
+.combat-log__entry--heal {
+  color: var(--green);
+}
+
+.combat-log__entry--buff {
+  color: var(--cyan);
+}
+
+.combat-log__entry--boss {
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.combat-log__entry--phase {
+  color: var(--amber);
+  font-weight: 700;
+  text-align: center;
+  padding: var(--space-sm) 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn-battle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  min-width: 120px;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    rgba(240, 160, 48, 0.15) 0%,
+    rgba(240, 160, 48, 0.05) 100%
+  );
+  color: var(--amber);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-battle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.btn-battle:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(240, 160, 48, 0.25) 0%,
+    rgba(240, 160, 48, 0.1) 100%
+  );
+  box-shadow: 0 0 20px var(--amber-glow), inset 0 0 20px rgba(240, 160, 48, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-battle:active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px var(--amber-glow);
+}
+
+.btn-battle:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn-battle--crimson {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: linear-gradient(
+    180deg,
+    rgba(208, 48, 48, 0.15) 0%,
+    rgba(208, 48, 48, 0.05) 100%
+  );
+}
+
+.btn-battle--crimson:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(208, 48, 48, 0.25) 0%,
+    rgba(208, 48, 48, 0.1) 100%
+  );
+  box-shadow: 0 0 20px var(--crimson-glow), inset 0 0 20px rgba(208, 48, 48, 0.08);
+}
+
+.btn-battle--violet {
+  border-color: var(--violet);
+  color: var(--violet);
+  background: linear-gradient(
+    180deg,
+    rgba(144, 64, 208, 0.15) 0%,
+    rgba(144, 64, 208, 0.05) 100%
+  );
+}
+
+.btn-battle--violet:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(144, 64, 208, 0.25) 0%,
+    rgba(144, 64, 208, 0.1) 100%
+  );
+  box-shadow: 0 0 20px var(--violet-glow), inset 0 0 20px rgba(144, 64, 208, 0.08);
+}
+
+.btn-battle--cyan {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: linear-gradient(
+    180deg,
+    rgba(48, 208, 208, 0.15) 0%,
+    rgba(48, 208, 208, 0.05) 100%
+  );
+}
+
+.btn-battle--cyan:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(48, 208, 208, 0.25) 0%,
+    rgba(48, 208, 208, 0.1) 100%
+  );
+  box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 20px rgba(48, 208, 208, 0.08);
+}
+
+/* ============================================================
+   Action Gauge
+   ============================================================ */
+
+.action-gauge {
+  width: 100%;
+  height: 6px;
+  background: rgba(10, 10, 20, 0.7);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+
+.action-gauge__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--amber));
+  border-radius: 3px;
+  box-shadow: 0 0 6px var(--cyan-glow);
+  transition: width 100ms linear;
+}
+
+/* ============================================================
+   Title Screen
+   ============================================================ */
+
+.title-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  gap: var(--space-xl);
+}
+
+.title-screen__logo {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-shadow:
+    0 0 20px var(--violet-glow),
+    0 0 60px var(--boss-purple-glow),
+    0 4px 8px rgba(0, 0, 0, 0.8);
+  line-height: 1.1;
+}
+
+.title-screen__subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.title-screen__start {
+  margin-top: var(--space-xl);
+}
+
+.title-screen__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(96, 32, 160, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 70%, rgba(160, 16, 32, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-amber   { color: var(--amber); }
+.text-crimson  { color: var(--crimson); }
+.text-violet   { color: var(--violet); }
+.text-cyan     { color: var(--cyan); }
+.text-green    { color: var(--green); }
+.text-muted    { color: var(--text-muted); }
+
+/* ============================================================
+   Battle Layout
+   ============================================================ */
+
+.battle-scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-sm);
+  overflow: hidden;
+}
+
+.battle-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+  flex-shrink: 0;
+}
+
+.turn-counter {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.battle-main {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  z-index: 2;
+}
+
+.battle-footer {
+  flex-shrink: 0;
+  max-height: 140px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Controls positioned bottom-right */
+.battle-controls-corner {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 10;
+}
+
+/* Damage meter positioned top-right */
+.battle-meter-corner {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 10;
+  width: 240px;
+  max-height: 200px;
+}
+
+/* ============================================================
+   Battlefield - Isometric RPG Layout
+   ============================================================ */
+
+.battlefield {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bf-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background-image:
+    linear-gradient(0deg, rgba(60, 50, 80, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 50, 80, 0.08) 1px, transparent 1px);
+  background-size: 50px 35px;
+  transform: perspective(500px) rotateX(35deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(0deg, rgba(0,0,0,0.25) 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0.25) 0%, transparent 70%);
+}
+
+/* -- Character placement -- */
+
+.bf-character {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%) translateY(-50%);
+  transition: filter 0.3s ease;
+  z-index: 3;
+}
+
+.bf-character--dead {
+  filter: grayscale(0.7) brightness(0.5);
+  opacity: 0.6;
+}
+
+.bf-character--active {
+  z-index: 5;
+}
+
+/* -- Floating info above character -- */
+
+.bf-char-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+  min-width: 70px;
+}
+
+.bf-char-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.bf-char-hp {
+  width: 70px;
+}
+
+.bf-char-hp .health-bar {
+  height: 7px !important;
+  border-radius: 4px;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.bf-char-gauge {
+  width: 70px;
+}
+
+.bf-char-gauge .action-gauge {
+  height: 3px;
+  margin-top: 1px;
+}
+
+.bf-char-buffs {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bf-char-buffs .status-icon {
+  transform: scale(0.8);
+}
+
+/* -- Boss specific -- */
+
+.bf-boss-info {
+  min-width: 140px;
+}
+
+.bf-boss-name {
+  font-size: 14px;
+  color: #ff4060;
+  letter-spacing: 1px;
+}
+
+.bf-boss-phase {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.bf-boss-hp {
+  width: 140px;
+}
+
+.bf-boss-hp .health-bar {
+  height: 10px !important;
+}
+
+/* -- Fallen label -- */
+
+.bf-fallen-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--crimson);
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px var(--crimson-glow), 0 2px 4px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+}
+
+/* -- Sprite + ring wrapper -- */
+
+.bf-sprite-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* -- Active ring on ground -- */
+
+.bf-active-ring {
+  width: 56px;
+  height: 14px;
+  border: 2px solid;
+  border-radius: 50%;
+  animation: phaseAura 1.5s ease-in-out infinite;
+  pointer-events: none;
+  margin-top: -8px;
+}
+
+.bf-active-ring--boss {
+  width: 100px;
+  height: 20px;
+  margin-top: -12px;
+}
+
+/* ============================================================
+   Combat Animation Classes - Per-Role Attacks
+   ============================================================ */
+
+.bf-anim-tank-bash      { animation: tankBash 0.7s ease-out; z-index: 8 !important; }
+.bf-anim-berserker-spin { animation: berserkerSpin 0.7s ease-out; z-index: 8 !important; }
+.bf-anim-assassin-blink { animation: assassinBlink 0.8s ease-out; z-index: 8 !important; }
+.bf-anim-ranged-cast    { animation: rangedCast 0.6s ease-out; z-index: 8 !important; }
+.bf-anim-heal-cast      { animation: healCast 0.7s ease-out; z-index: 8 !important; }
+.bf-anim-buff           { animation: buffCast 0.5s ease-out; }
+.bf-anim-boss-slam      { animation: bossSlam 0.7s ease-out; z-index: 8 !important; }
+.bf-anim-boss-magic     { animation: bossMagic 0.8s ease-out; z-index: 8 !important; }
+
+/* -- Target reactions -- */
+.bf-anim-hit-melee  { animation: hitMelee 0.45s ease-out; }
+.bf-anim-hit-magic  { animation: hitMagic 0.45s ease-out; }
+.bf-anim-hit-heavy  { animation: hitHeavy 0.5s ease-out; }
+.bf-anim-hit-dark   { animation: hitDark 0.5s ease-out; }
+.bf-anim-healed     { animation: healedAura 0.6s ease-out; }
+
+/* ============================================================
+   Ability Name Flash
+   ============================================================ */
+
+.bf-ability-name {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.5);
+  animation: abilityNameFade 0.8s ease-out forwards;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.bf-ability-name--boss {
+  font-size: 13px;
+  color: #ff4060;
+}
+
+/* ============================================================
+   VFX Overlays (per-character visual effects)
+   ============================================================ */
+
+.bf-vfx {
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* -- Tank shield bash shockwave -- */
+.bf-vfx-shield-bash {
+  width: 40px;
+  height: 24px;
+  top: 55%;
+  right: -20px;
+  background: radial-gradient(ellipse, rgba(240, 180, 60, 0.8) 0%, rgba(200, 140, 40, 0.3) 60%, transparent 100%);
+  border-radius: 50%;
+  animation: shieldBash 0.5s ease-out forwards;
+  filter: blur(1px);
+}
+
+/* -- Berserker spin slash ring -- */
+.bf-vfx-spin-slash {
+  width: 80px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  margin-top: -40px;
+  margin-left: -40px;
+  border: 3px solid rgba(255, 80, 40, 0.8);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 60, 20, 0.2) 0%, transparent 70%);
+  animation: spinSlash 0.6s ease-out forwards;
+  box-shadow: 0 0 15px rgba(255, 60, 20, 0.4);
+}
+
+/* -- Assassin shadow trail -- */
+.bf-vfx-shadow-trail {
+  width: 60px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  margin-top: -40px;
+  margin-left: -30px;
+  background: linear-gradient(90deg, rgba(48, 208, 96, 0.5), rgba(48, 208, 96, 0.1), transparent);
+  animation: shadowTrail 0.6s ease-out forwards;
+}
+
+/* -- Ranged cast charge orb -- */
+.bf-vfx-cast-charge {
+  width: 28px;
+  height: 28px;
+  top: 35%;
+  right: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cast-color, #30d0d0) 0%, transparent 70%);
+  box-shadow: 0 0 15px var(--cast-color, #30d0d0), 0 0 30px var(--cast-color, #30d0d0);
+  animation: castCharge 0.6s ease-out forwards;
+  filter: blur(2px);
+}
+
+/* -- Heal cast aura (on caster) -- */
+.bf-vfx-heal-aura {
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(48, 208, 96, 0.4) 0%, rgba(120, 255, 160, 0.15) 50%, transparent 70%);
+  animation: healAura 0.8s ease-out forwards;
+  filter: blur(6px);
+}
+
+.bf-vfx-heal-ring {
+  width: 70px;
+  height: 70px;
+  top: 50%;
+  left: 50%;
+  border: 2px solid rgba(48, 208, 96, 0.7);
+  border-radius: 50%;
+  animation: healRing 0.7s ease-out forwards;
+  box-shadow: 0 0 10px rgba(48, 208, 96, 0.3);
+}
+
+/* -- Target VFX: slash impact -- */
+.bf-vfx-slash-impact {
+  width: 50px;
+  height: 50px;
+  top: 50%;
+  left: 50%;
+  background:
+    linear-gradient(45deg, transparent 40%, rgba(255, 220, 100, 0.8) 48%, rgba(255, 220, 100, 0.8) 52%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, rgba(255, 200, 80, 0.6) 48%, rgba(255, 200, 80, 0.6) 52%, transparent 60%);
+  animation: slashImpact 0.4s ease-out forwards;
+  filter: blur(0.5px);
+}
+
+.bf-vfx-slash-impact--large {
+  width: 70px;
+  height: 70px;
+}
+
+/* -- Target VFX: magic impact -- */
+.bf-vfx-magic-impact {
+  width: 50px;
+  height: 50px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(100, 180, 255, 0.6) 0%, rgba(60, 130, 255, 0.3) 40%, transparent 70%);
+  animation: magicImpactRipple 0.45s ease-out forwards;
+  box-shadow: 0 0 15px rgba(100, 180, 255, 0.4);
+}
+
+.bf-vfx-magic-impact--large {
+  width: 70px;
+  height: 70px;
+}
+
+/* -- Target VFX: heavy impact -- */
+.bf-vfx-heavy-impact {
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 60, 0.9) 0%, rgba(255, 100, 30, 0.5) 40%, transparent 70%);
+  animation: heavyImpact 0.5s ease-out forwards;
+  box-shadow: 0 0 20px rgba(255, 140, 30, 0.5);
+}
+
+/* -- Target VFX: dark impact -- */
+.bf-vfx-dark-impact {
+  width: 55px;
+  height: 55px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160, 30, 80, 0.7) 0%, rgba(96, 32, 160, 0.3) 50%, transparent 70%);
+  animation: darkImpactVortex 0.5s ease-out forwards;
+  filter: blur(2px);
+}
+
+.bf-vfx-dark-ring {
+  width: 50px;
+  height: 50px;
+  top: 50%;
+  left: 50%;
+  border: 2px solid rgba(160, 30, 80, 0.6);
+  border-radius: 50%;
+  animation: darkRingExpand 0.5s ease-out forwards;
+}
+
+/* -- Heal received VFX (on target) -- */
+.bf-vfx-heal-recv-aura {
+  width: 80px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  margin-top: -40px;
+  margin-left: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(48, 208, 96, 0.5) 0%, rgba(120, 255, 160, 0.2) 50%, transparent 70%);
+  animation: healAura 0.7s ease-out forwards;
+  filter: blur(4px);
+}
+
+.bf-vfx-heal-recv-ring {
+  width: 60px;
+  height: 20px;
+  bottom: 5%;
+  left: 50%;
+  border: 2px solid rgba(48, 208, 96, 0.6);
+  border-radius: 50%;
+  animation: healRecvRing 0.8s ease-out forwards;
+  box-shadow: 0 0 8px rgba(48, 208, 96, 0.3);
+}
+
+.bf-vfx-heal-particles {
+  width: 40px;
+  height: 60px;
+  top: 20%;
+  left: 50%;
+  margin-left: -20px;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(120, 255, 160, 0.9), transparent),
+    radial-gradient(2px 2px at 80% 50%, rgba(48, 208, 96, 0.8), transparent),
+    radial-gradient(3px 3px at 50% 20%, rgba(180, 255, 200, 0.9), transparent),
+    radial-gradient(2px 2px at 30% 70%, rgba(48, 208, 96, 0.7), transparent),
+    radial-gradient(2px 2px at 70% 80%, rgba(120, 255, 160, 0.8), transparent);
+  background-size: 100% 100%;
+  animation: healParticles 0.8s ease-out forwards;
+}
+
+/* -- Boss VFX: slam shockwave -- */
+.bf-vfx-boss-slam-wave {
+  width: 60px;
+  height: 20px;
+  top: 70%;
+  left: 0;
+  background: linear-gradient(0deg, rgba(255, 60, 30, 0.7) 0%, rgba(200, 40, 20, 0.3) 60%, transparent 100%);
+  border-radius: 50%;
+  animation: bossSlamWave 0.5s ease-out forwards;
+  filter: blur(2px);
+  box-shadow: 0 0 15px rgba(255, 60, 30, 0.4);
+}
+
+/* -- Boss VFX: dark magic burst -- */
+.bf-vfx-boss-dark-burst {
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160, 16, 80, 0.6) 0%, rgba(96, 32, 160, 0.2) 50%, transparent 70%);
+  animation: bossDarkBurst 0.7s ease-out forwards;
+  filter: blur(3px);
+}
+
+.bf-vfx-boss-dark-ring {
+  width: 80px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  border: 2px solid rgba(160, 16, 80, 0.5);
+  border-radius: 50%;
+  animation: darkRingExpand 0.6s 0.1s ease-out forwards;
+  opacity: 0;
+}
+
+/* ============================================================
+   Projectile - Flies across the battlefield
+   ============================================================ */
+
+.bf-projectile {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 18;
+  pointer-events: none;
+  animation: projectileFly 0.5s ease-in forwards;
+}
+
+.bf-projectile--magic {
+  background: radial-gradient(circle, rgba(100, 200, 255, 0.9) 0%, rgba(60, 140, 255, 0.5) 50%, transparent 70%);
+  box-shadow: 0 0 12px rgba(100, 200, 255, 0.6), 0 0 25px rgba(60, 140, 255, 0.3);
+  filter: blur(1px);
+}
+
+.bf-projectile--dark {
+  background: radial-gradient(circle, rgba(200, 40, 80, 0.9) 0%, rgba(120, 20, 160, 0.5) 50%, transparent 70%);
+  box-shadow: 0 0 12px rgba(200, 40, 80, 0.6), 0 0 25px rgba(120, 20, 160, 0.3);
+  filter: blur(1px);
+  width: 20px;
+  height: 20px;
+}
+
+/* -- Per-character floating numbers -- */
+
+.bf-char-floats {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+/* -- Sprite SVG styles -- */
+
+.sprite-renderer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.sprite-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.sprite--active .sprite-svg {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(240, 200, 80, 0.4));
+}
+
+.sprite--dead {
+  filter: grayscale(0.8) brightness(0.4);
+  opacity: 0.5;
+}
+
+.sprite--hit {
+  animation: hitFlash 0.3s ease-out;
+}
+
+.sprite--casting {
+  animation: castGlow 1s ease-in-out infinite;
+}
+
+/* ============================================================
+   Hero Party & Cards
+   ============================================================ */
+
+.hero-party {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 80, 120, 0.3) transparent;
+}
+
+.hero-card {
+  padding: var(--space-sm) var(--space-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hero-card--active {
+  box-shadow: var(--shadow-md), 0 0 12px var(--amber-glow);
+}
+
+.hero-card--dead {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+
+.hero-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.hero-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero-card-buffs {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+
+.hero-card-dead-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--crimson);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px var(--crimson-glow);
+  border-radius: var(--radius-lg);
+}
+
+/* ============================================================
+   Boss Display
+   ============================================================ */
+
+.boss-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 350px;
+}
+
+.boss-display--active {
+  box-shadow: var(--shadow-md), 0 0 20px var(--boss-purple-glow);
+}
+
+.boss-health-bar-container {
+  width: 100%;
+}
+
+.boss-health-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-xs);
+  gap: var(--space-sm);
+}
+
+.boss-phase-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.boss-phase-markers {
+  margin-top: 2px;
+}
+
+.boss-buffs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================================
+   Turn Order Bar
+   ============================================================ */
+
+.turn-order-bar {
+  display: flex;
+  gap: var(--space-xs);
+  flex: 1;
+  overflow-x: auto;
+  align-items: center;
+  scrollbar-width: none;
+}
+
+.turn-order-bar::-webkit-scrollbar { display: none; }
+
+.turn-order-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-sm);
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 15, 30, 0.6);
+  min-width: 40px;
+  flex-shrink: 0;
+  transition: background 200ms, transform 200ms;
+}
+
+.turn-order-entry--active {
+  background: rgba(240, 160, 48, 0.15);
+  transform: scale(1.05);
+}
+
+.turn-order-entry--boss {
+  background: rgba(60, 20, 80, 0.3);
+}
+
+.turn-order-name {
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.turn-order-arrow {
+  font-size: 8px;
+  color: var(--amber);
+  animation: arrowPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes arrowPulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   Ability Bar & Buttons
+   ============================================================ */
+
+.ability-bar {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+
+.ability-button {
+  padding: 2px 6px;
+  border: 1px solid rgba(80, 80, 120, 0.3);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 15, 30, 0.5);
+  font-size: 11px;
+  color: var(--text-secondary);
+  position: relative;
+  cursor: default;
+}
+
+.ability-button--cooldown {
+  opacity: 0.4;
+}
+
+.ability-button--disabled {
+  opacity: 0.3;
+}
+
+.ability-cooldown {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   Status Icons
+   ============================================================ */
+
+.status-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: default;
+}
+
+.status-icon--buff {
+  background: rgba(48, 208, 208, 0.15);
+  border: 1px solid rgba(48, 208, 208, 0.3);
+}
+
+.status-icon--debuff {
+  background: rgba(208, 48, 48, 0.15);
+  border: 1px solid rgba(208, 48, 48, 0.3);
+}
+
+.status-icon-symbol {
+  font-size: 11px;
+}
+
+.status-icon-duration {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Health Bar Text (component inline)
+   ============================================================ */
+
+.health-bar-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Action gauge fill (component class) */
+.action-gauge-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 100ms linear;
+  box-shadow: 0 0 4px rgba(48, 208, 208, 0.3);
+}
+
+/* ============================================================
+   Game Over Overlay
+   ============================================================ */
+
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.game-over-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================================================
+   Battle Controls
+   ============================================================ */
+
+.battle-controls {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Title Screen Extras
+   ============================================================ */
+
+.title-screen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.title-heroes-preview {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.title-hero-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.btn-battle--start {
+  font-size: 18px;
+  padding: var(--space-md) var(--space-xl);
+  min-width: 200px;
+}
+
+/* ============================================================
+   Battle Background - Dark Throne Room
+   ============================================================ */
+
+.battle-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bb-ceiling {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(20, 15, 30, 0.95) 0%, rgba(8, 6, 14, 1) 70%),
+    linear-gradient(180deg, #06040c 0%, #0a0810 100%);
+}
+
+.bb-ceiling::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 60%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(30, 20, 50, 0.3) 0%, transparent 70%);
+  border-bottom: 1px solid rgba(60, 40, 80, 0.15);
+}
+
+.bb-boss-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: background 1s ease;
+}
+
+.bb-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  transition: background 1s ease;
+}
+
+.bb-floor-grid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background-image:
+    linear-gradient(0deg, rgba(60, 50, 80, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 50, 80, 0.06) 1px, transparent 1px);
+  background-size: 60px 40px;
+  transform: perspective(400px) rotateX(30deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 80%);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 80%);
+}
+
+/* -- Pillars -- */
+
+.bb-pillar {
+  position: absolute;
+  bottom: 10%;
+  width: 40px;
+  height: 55%;
+  z-index: 2;
+}
+
+.bb-pillar--left  { left: 3%; }
+.bb-pillar--right { right: 3%; }
+
+.bb-pillar-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    rgba(25, 20, 35, 0.9) 0%,
+    rgba(40, 32, 55, 0.8) 40%,
+    rgba(30, 24, 42, 0.85) 60%,
+    rgba(18, 14, 28, 0.9) 100%
+  );
+  border-radius: 4px 4px 0 0;
+  box-shadow:
+    2px 0 8px rgba(0, 0, 0, 0.5),
+    -2px 0 8px rgba(0, 0, 0, 0.5),
+    inset 2px 0 4px rgba(80, 60, 100, 0.1);
+}
+
+.bb-pillar-body::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  right: -6px;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(50, 40, 65, 0.6) 0%, rgba(30, 24, 42, 0.8) 100%);
+  border-radius: 3px 3px 0 0;
+}
+
+/* -- Torches -- */
+
+.bb-torch {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+}
+
+.bb-flame {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 20px;
+  background: radial-gradient(ellipse at 50% 80%,
+    #ff8c20 0%,
+    #ff6010 40%,
+    #c03000 70%,
+    transparent 100%
+  );
+  border-radius: 50% 50% 30% 30%;
+  filter: blur(1.5px);
+  animation: torchFlicker 0.8s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 8px rgba(255, 140, 30, 0.6),
+    0 0 20px rgba(255, 100, 10, 0.3),
+    0 -4px 16px rgba(255, 140, 30, 0.2);
+}
+
+.bb-flame--inner {
+  width: 6px;
+  height: 12px;
+  background: radial-gradient(ellipse at 50% 80%,
+    #ffe080 0%,
+    #ffb040 60%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  animation-delay: 0.15s;
+}
+
+/* -- Fog -- */
+
+.bb-fog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  transition: background 1s ease;
+}
+
+/* ============================================================
+   Particle System
+   ============================================================ */
+
+.particle-system {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle-ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffaa30, #ff6010);
+  box-shadow: 0 0 4px rgba(255, 140, 30, 0.5);
+  animation: emberFloat 6s ease-in-out infinite;
+}
+
+.particle-mist {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(180, 180, 200, 0.12), transparent);
+  filter: blur(20px);
+  animation: mistDrift 15s ease-in-out infinite;
+}
+
+.particle-energy {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(3px);
+  animation: darkEnergy 4s ease-in-out infinite;
+}
+
+/* ============================================================
+   Damage Meter (Recount)
+   ============================================================ */
+
+/* WoW Recount-style damage meter */
+.damage-meter {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(60, 60, 80, 0.5);
+  border-top: 2px solid rgba(180, 140, 60, 0.6);
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.dm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px;
+  background: rgba(30, 25, 15, 0.9);
+  border-bottom: 1px solid rgba(60, 60, 80, 0.4);
+}
+
+.dm-title {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(180, 140, 60, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dm-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.dm-tab {
+  font-size: 8px;
+  padding: 1px 6px;
+  background: rgba(40, 40, 60, 0.5);
+  border: 1px solid rgba(60, 60, 80, 0.4);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 150ms;
+}
+
+.dm-tab--active {
+  background: rgba(180, 140, 60, 0.2);
+  border-color: rgba(180, 140, 60, 0.5);
+  color: rgba(180, 140, 60, 0.9);
+}
+
+.dm-body {
+  display: flex;
+  flex-direction: column;
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 80, 0.5) transparent;
+}
+
+.dm-row {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  border-bottom: 1px solid rgba(30, 30, 50, 0.5);
+}
+
+.dm-row--boss .dm-bar {
+  opacity: 0.7;
+}
+
+.dm-rank {
+  font-size: 8px;
+  color: var(--text-muted);
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.dm-bar-wrap {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.dm-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  opacity: 0.45;
+  transition: width 0.3s ease;
+}
+
+.dm-bar-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 4px;
+}
+
+.dm-name {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.dm-stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.dm-value {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.dm-ps {
+  font-size: 7px;
+  color: var(--text-muted);
+}
+
+.dm-pct {
+  font-size: 8px;
+  color: var(--text-secondary);
+  min-width: 30px;
+  text-align: right;
+}
+
+.dm-empty {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px;
+}
+
+/* Make panels semi-transparent so background shows through */
+.battle-scene .panel {
+  background: rgba(15, 15, 30, 0.82);
+}
+
+.battle-scene .battle-header {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   Mobile Landscape Responsive
+   ============================================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  /* -- Scene container -- */
+  .battle-scene {
+    padding: 2px 6px;
+    gap: 2px;
+  }
+
+  /* -- Header compact -- */
+  .battle-header {
+    padding: 1px 4px;
+    gap: 4px;
+  }
+
+  .turn-counter {
+    font-size: 10px;
+  }
+
+  .turn-order-entry {
+    min-width: 32px;
+    padding: 1px 3px;
+  }
+
+  .turn-order-name {
+    font-size: 7px;
+  }
+
+  .battle-controls .btn-battle {
+    padding: 3px 8px;
+    min-width: 80px;
+    font-size: 11px;
+  }
+
+  .battle-meter-corner {
+    width: 180px;
+  }
+
+  .dm-row {
+    height: 14px;
+  }
+
+  .dm-name, .dm-value {
+    font-size: 7px;
+  }
+
+  .dm-ps, .dm-pct {
+    display: none;
+  }
+
+  /* -- Battlefield characters -- */
+  .bf-char-info {
+    gap: 1px;
+    margin-bottom: 1px;
+    min-width: 50px;
+  }
+
+  .bf-char-name {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .bf-char-hp {
+    width: 50px;
+  }
+
+  .bf-char-hp .health-bar {
+    height: 5px !important;
+  }
+
+  .bf-char-gauge {
+    width: 50px;
+  }
+
+  .bf-char-gauge .action-gauge {
+    height: 2px;
+  }
+
+  .bf-char-buffs .status-icon {
+    transform: scale(0.6);
+  }
+
+  /* -- Boss info compact -- */
+  .bf-boss-info {
+    min-width: 90px;
+  }
+
+  .bf-boss-name {
+    font-size: 10px;
+  }
+
+  .bf-boss-phase {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .bf-boss-hp {
+    width: 90px;
+  }
+
+  .bf-boss-hp .health-bar {
+    height: 7px !important;
+  }
+
+  /* -- Active rings -- */
+  .bf-active-ring {
+    width: 40px;
+    height: 10px;
+    border-width: 1.5px;
+    margin-top: -5px;
+  }
+
+  .bf-active-ring--boss {
+    width: 70px;
+    height: 14px;
+    margin-top: -8px;
+  }
+
+  /* -- Fallen label -- */
+  .bf-fallen-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  /* -- Background elements compact -- */
+  .bb-pillar {
+    width: 24px;
+  }
+
+  .bb-flame {
+    width: 8px;
+    height: 14px;
+  }
+
+  .bb-flame--inner {
+    width: 4px;
+    height: 8px;
+  }
+
+  /* -- Floating numbers smaller -- */
+  .floating-number {
+    font-size: 14px;
+  }
+
+  .floating-number.crit {
+    font-size: 20px;
+  }
+
+  .floating-number.miss {
+    font-size: 11px;
+  }
+
+  /* -- Title screen -- */
+  .title-screen__logo {
+    font-size: 36px;
+  }
+
+  .title-screen__subtitle,
+  .title-subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .btn-battle--start {
+    font-size: 14px;
+    padding: 8px 20px;
+    min-width: 150px;
+  }
+
+  /* -- Sprites scale down -- */
+  .bf-hero .sprite-renderer {
+    transform: scale(0.65);
+    transform-origin: bottom center;
+  }
+
+  .bf-boss .sprite-renderer {
+    transform: scale(0.6);
+    transform-origin: bottom center;
+  }
+
+  /* -- Game over overlay -- */
+  .game-over-content {
+    transform: scale(0.85);
+  }
+
+  /* -- Panels less padding -- */
+  .panel {
+    padding: 6px 8px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Extra small landscape (phones < 667px wide or < 360px tall) */
+@media (max-height: 380px) and (orientation: landscape) {
+  .battle-meter-corner {
+    width: 160px;
+  }
+
+  .dm-row {
+    height: 12px;
+  }
+
+  .dm-name, .dm-value {
+    font-size: 6px;
+  }
+
+  .dm-header {
+    padding: 1px 4px;
+  }
+
+  .dm-title { font-size: 7px; }
+  .dm-tab { font-size: 6px; padding: 0 4px; }
+
+  .bf-char-name {
+    font-size: 7px;
+  }
+
+  .bf-char-hp {
+    width: 42px;
+  }
+
+  .bf-char-gauge {
+    width: 42px;
+  }
+
+  .bf-boss-info {
+    min-width: 72px;
+  }
+
+  .bf-boss-hp {
+    width: 72px;
+  }
+
+  .bf-boss-name {
+    font-size: 9px;
+  }
+
+  .turn-order-entry {
+    min-width: 30px;
+    padding: 1px 2px;
+  }
+
+  .turn-order-name {
+    font-size: 6px;
+  }
+
+  .battle-controls .btn-battle {
+    padding: 2px 6px;
+    min-width: 64px;
+    font-size: 10px;
+  }
+
+  .bf-hero .sprite-renderer {
+    transform: scale(0.55);
+    transform-origin: bottom center;
+  }
+
+  .bf-boss .sprite-renderer {
+    transform: scale(0.5);
+    transform-origin: bottom center;
+  }
+}
